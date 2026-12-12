@@ -3739,6 +3739,68 @@ button:disabled {
     line-height: 1.35;
   }
 
+  /* Home "pricing plans" cards: 2 per row on phones */
+  .package-stack .package-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .package-stack .pricing-plan-card {
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .package-stack .pricing-plan-top {
+    padding: 12px 12px 10px;
+    border-radius: 16px;
+  }
+
+  .package-stack .pricing-mini-pill {
+    margin-bottom: 10px;
+    padding: 5px 9px;
+    font-size: 0.58rem;
+  }
+
+  .package-stack .pricing-plan-top h4 {
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+
+  .package-stack .pricing-amount {
+    margin-bottom: 8px;
+  }
+
+  .package-stack .pricing-amount strong {
+    font-size: 1.35rem;
+  }
+
+  .package-stack .pricing-amount span {
+    padding-bottom: 2px;
+    font-size: 0.72rem;
+  }
+
+  .package-stack .pricing-plan-top p {
+    min-height: 0;
+    margin-bottom: 10px;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .package-stack .pricing-cta {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
+
+  .package-stack .pricing-feature-list {
+    padding: 10px 8px 4px 20px;
+    font-size: 0.78rem;
+  }
+
+  .package-stack .pricing-feature-list li {
+    margin-bottom: 7px;
+  }
+
   .service-catalog-cover {
     min-height: 190px;
   }
@@ -3863,6 +3925,23 @@ button:disabled {
   }
 
   .service-visual-grid .visual-copy p {
+    font-size: 0.72rem;
+  }
+
+  /* Home pricing cards stay 2 per row on small phones, tighter sizing */
+  .package-stack .package-grid {
+    gap: 8px;
+  }
+
+  .package-stack .pricing-plan-top h4 {
+    font-size: 0.92rem;
+  }
+
+  .package-stack .pricing-amount strong {
+    font-size: 1.15rem;
+  }
+
+  .package-stack .pricing-feature-list {
     font-size: 0.72rem;
   }
 
