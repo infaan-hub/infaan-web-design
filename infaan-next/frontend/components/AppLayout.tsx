@@ -58,6 +58,7 @@ function buildSidebarGroups(app) {
   const adminMenu = [
     { href: "/admin-dashboard", label: "Admin Dashboard", icon: "LayoutDashboard", hint: "manage" },
     { href: "/admin/users", label: "Users", icon: "Users", hint: "accounts" },
+    { href: "/admin/portfolio", label: "Portfolio", icon: "Briefcase", hint: "gallery" },
     { href: "/admin-subscription", label: "Subscriptions", icon: "BellRing", hint: "plans" },
     { href: "/system-control", label: "System Control", icon: "Settings", hint: "tenant" },
     { href: "/bookings-services", label: "Bookings", icon: "ShoppingCart", hint: "orders" },
