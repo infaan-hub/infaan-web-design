@@ -42,7 +42,7 @@ function AboutUsSection() {
       <article className="about-system-card">
         <div className="about-system-copy">
           <p className="micro-label">about us</p>
-          <h2>Infaan Web & Design builds business-ready digital systems from one place.</h2>
+          <h2>InfaanTech builds business-ready digital systems from one place.</h2>
           <p>
             We combine website development, web application delivery, system development and subscription, logo and
             poster design, digital ads, and maintenance support into one structured service flow so customers can
@@ -69,9 +69,9 @@ function AboutUsSection() {
             href={WEBSITE_URL}
             target="_blank"
             rel="noreferrer"
-            aria-label="Open Infaan Web & Design website"
+            aria-label="Open InfaanTech website"
           >
-            <img className="about-qr-image" src={QR_CODE_SRC} alt="QR code for Infaan Web & Design website" loading="lazy" />
+            <img className="about-qr-image" src={QR_CODE_SRC} alt="QR code for InfaanTech website" loading="lazy" />
             <span className="about-qr-copy">
               <strong>Scan to visit our website</strong>
               <small>{WEBSITE_URL}</small>

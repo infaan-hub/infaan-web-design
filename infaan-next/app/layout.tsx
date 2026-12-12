@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "../frontend/styles.css";
 
 export const metadata: Metadata = {
-  title: "Infaan Web and Design",
+  title: "InfaanTech",
   description:
-    "Infaan Web and Design subscription platform for web services, branding, digital ads, and maintenance.",
+    "InfaanTech subscription platform for software, technology services, systems, digital products, and maintenance.",
   verification: { google: "google1508cf61bdce0ebd" },
   icons: { icon: "/favicon.jpg" },
 };

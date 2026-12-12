@@ -331,7 +331,7 @@ async function main() {
     });
   }
 
-  console.log("Infaan Web and Design data seeded successfully.");
+  console.log("InfaanTech data seeded successfully.");
 }
 
 main()

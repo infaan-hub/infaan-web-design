@@ -149,7 +149,7 @@ function AppLayout({ app, children }) {
         >
           <span className="sidebar-mark">i</span>
           <div>
-            <p>{isCustomer ? currentUser?.username || "customer profile" : "infaan web & design"}</p>
+            <p>{isCustomer ? currentUser?.username || "customer profile" : "InfaanTech"}</p>
             <span>
               {isCustomer
                 ? currentUser?.email || "open profile"
@@ -224,7 +224,7 @@ function AppLayout({ app, children }) {
             <button type="button" className="menu-toggle" onClick={() => setSidebarOpen((value) => !value)}>
               <Menu className="w-5 h-5" />
             </button>
-            <h1>Infaan Web & Design</h1>
+            <h1>InfaanTech</h1>
           </div>
         </header>
 

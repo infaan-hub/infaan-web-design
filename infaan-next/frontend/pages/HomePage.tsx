@@ -212,7 +212,7 @@ function HomePage({ app }) {
             ))}
           </div>
           <p ref={setHeroParagraphRef} className="home-hero-paragraph">
-            Infaan Web & Design helps businesses launch software development, branding, maintenance, and digital growth services in one complete workflow.
+            InfaanTech helps businesses launch software development, technology systems, branding, maintenance, and digital growth services in one complete workflow.
           </p>
           <div ref={setHeroActionsRef} className="hero-actions">
             {!currentUser && (

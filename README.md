@@ -1,6 +1,6 @@
-# Infaan Web and Design — Tech Store Platform
+# InfaanTech — Tech Store Platform
 
-A full-stack platform for selling web/design services, package subscriptions, and hireable SaaS systems (multi-tenant licensing) in Tanzania (TZS pricing).
+A full-stack technology platform for selling software and technology services, package subscriptions, and hireable SaaS systems (multi-tenant licensing) in Tanzania (TZS pricing).
 
 ## Stack
 
@@ -21,7 +21,7 @@ A full-stack platform for selling web/design services, package subscriptions, an
 cd infaan-next
 npm install
 npm run dev        # http://localhost:3000 (predev pushes the SQLite schema)
-npm run db:seed    # 5 services / 16 packages / 40 prices / admin user (admin / Admin12345!)
+npm run db:seed    # 5 services / 16 packages / 40 prices / admin user (admin / admin@504)
 npm test           # 93 tests
 ```
 

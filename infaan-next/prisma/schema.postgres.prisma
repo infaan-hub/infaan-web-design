@@ -1,4 +1,4 @@
-// Infaan - Prisma schema (SQLite, local dev & tests)
+// InfaanTech - Prisma schema (SQLite, local dev & tests)
 // Table/column names match the original Django schema (@@map / @map) so data can be
 // migrated 1:1 from Backend/db.sqlite3 (scripts/migrate-django-db.ts).
 // Production uses prisma/schema.postgres.prisma (identical models, postgres provider).

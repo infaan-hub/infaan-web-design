@@ -6,7 +6,7 @@
   "engines": {
     "node": "22"
   },
-  "description": "Infaan web app - Next.js full-stack",
+  "description": "InfaanTech - Next.js full-stack web app",
   "scripts": {
     "predev": "node scripts/predev.mjs",
     "dev": "next dev",
