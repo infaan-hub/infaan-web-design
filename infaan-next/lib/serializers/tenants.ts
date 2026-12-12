@@ -328,8 +328,30 @@ export async function findTenantServiceAdminOr404(id: number) {
 
 export async function createTenantServiceAdmin(body: Record<string, unknown>) {
   const { data, errors } = parseObject(tenantServiceAdminCreateSchema, body);
+  // tenant/service are required relations: validate them explicitly (400)
+  // instead of letting the insert fail on missing FKs (-> 500).
+  const tenantId = await validatePk(errors, "tenant", (body as any).tenant, {
+    required: true,
+    find: (id) => prisma.tenant.findUnique({ where: { id } }),
+  });
+  const serviceId = await validatePk(errors, "service", (body as any).service, {
+    required: true,
+    find: (id) => prisma.tenantService.findUnique({ where: { id } }),
+    onRow: (row) => {
+      if (tenantId != null && row.tenantId !== tenantId) {
+        errors.add("service", "Service does not belong to the given tenant.");
+      }
+    },
+  });
   errors.throwIfAny();
-  const record: Record<string, unknown> = {};
+  const duplicate = await prisma.tenantServiceAdmin.findFirst({
+    where: { serviceId: serviceId!, userIdentifier: data.user_identifier },
+  });
+  if (duplicate) {
+    errors.add("user_identifier", "tenant service admin with this user identifier already exists.");
+    errors.throwIfAny();
+  }
+  const record: Record<string, unknown> = { tenantId, serviceId };
   for (const [key, value] of Object.entries(data)) {
     if (value !== undefined) record[TENANT_ADMIN_FIELD_MAP[key]] = value;
   }

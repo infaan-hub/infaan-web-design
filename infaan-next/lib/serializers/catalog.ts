@@ -11,6 +11,10 @@ export const SERVICE_CATEGORIES = [
   "system_subscription",
   "digital_ads",
   "maintenance",
+  "it_support",
+  "managed_hosting",
+  "cybersecurity",
+  "cloud_services",
 ] as const;
 export const TIERS = ["silver", "gold", "premium", "extra"] as const;
 export const BILLING_PERIODS = ["weekly", "monthly", "yearly", "per_task"] as const;
@@ -235,8 +239,18 @@ export async function updateService(
 
 export async function deleteService(id: number) {
   const service = await findServiceOr404(id, true);
-  // Cascading delete: packages -> prices; a price referenced by subscriptions
-  // is PROTECTED and the delete surfaces as a 500 (errorWrap).
+  // Prices referenced by subscriptions/orders are protected: refuse with
+  // 409 instead of failing the cascading delete midway.
+  const viaPrices = { servicePackage: { serviceId: service.id } };
+  const [subs, orders] = await Promise.all([
+    prisma.subscription.count({ where: { packagePrice: viaPrices } }),
+    prisma.packageSubscriptionOrder.count({ where: { packagePrice: viaPrices } }),
+  ]);
+  if (subs > 0 || orders > 0) {
+    throw new ApiError(409, {
+      detail: "Cannot delete a service whose prices are referenced by existing subscriptions or orders.",
+    });
+  }
   await prisma.service.delete({ where: { id: service.id } });
 }
 
@@ -297,11 +311,14 @@ export async function findPriceOr404(id: number, isAdmin: boolean) {
 
 export async function createPrice(body: Record<string, unknown>) {
   const { data, errors } = parseObject(priceCreateSchema, body);
+  const packageId = await validatePk(errors, "package", (body as any).package, {
+    required: true,
+    find: (id) => prisma.servicePackage.findUnique({ where: { id } }),
+  });
   errors.throwIfAny();
-  // `package` is read-only -> insert without package -> NOT NULL violation
-  // (500); Prisma rejects the missing required argument (also 500).
   const price = await prisma.packagePrice.create({
     data: {
+      packageId: packageId!,
       billingPeriod: data.billing_period,
       amount: data.amount,
       currency: data.currency ?? "TZS",
@@ -329,7 +346,15 @@ export async function updatePrice(id: number, body: Record<string, unknown>, par
 
 export async function deletePrice(id: number) {
   const price = await findPriceOr404(id, true);
-  // Protect: referenced price delete -> constraint violation -> 500.
+  const [subs, orders] = await Promise.all([
+    prisma.subscription.count({ where: { packagePriceId: price.id } }),
+    prisma.packageSubscriptionOrder.count({ where: { packagePriceId: price.id } }),
+  ]);
+  if (subs > 0 || orders > 0) {
+    throw new ApiError(409, {
+      detail: "Cannot delete a price that is referenced by existing subscriptions or orders.",
+    });
+  }
   await prisma.packagePrice.delete({ where: { id: price.id } });
 }
 

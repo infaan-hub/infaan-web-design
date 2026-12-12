@@ -39,6 +39,7 @@ beforeEach(async () => {
   // import lazily so the client picks up DATABASE_URL set above
   const { prisma } = await import("@/lib/prisma");
   const order = [
+    "accounts_passwordresetcode",
     "catalog_tenantservicefeatureaccess",
     "catalog_tenantserviceadmin",
     "catalog_tenantservice",

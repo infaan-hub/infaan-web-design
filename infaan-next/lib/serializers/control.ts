@@ -18,7 +18,9 @@ export async function resolveManagedService(body: any): Promise<ResolveResult> {
   const license_key = body.license_key;
   const api_key = body.api_key;
   const api_secret = body.api_secret;
-  // Non-string domain values -> 500 (strip/lower are string-only).
+  if (body.domain != null && typeof body.domain !== "string") {
+    return { error: new ApiError(400, { detail: "domain must be a string." }) };
+  }
   const domain = (body.domain || "").trim().toLowerCase();
 
   if (!service_id || !license_key)

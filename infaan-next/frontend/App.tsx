@@ -162,6 +162,34 @@ function formatPrice(amount, currency = "TZS") {
 
 function App() {
   const [path, setPath] = useState(window.location.pathname);
+
+  // Per-page document titles for SEO/tab clarity (SPA single entry).
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      "/": "InfaanTech — Software, Systems & IT Solutions",
+      "/home": "InfaanTech — Software, Systems & IT Solutions",
+      "/login": "Login — InfaanTech",
+      "/register": "Sign Up — InfaanTech",
+      "/dashboard": "Dashboard — InfaanTech",
+      "/profile": "Profile — InfaanTech",
+      "/package": "Packages — InfaanTech",
+      "/package-time": "Package Billing — InfaanTech",
+      "/portfolio": "Portfolio — InfaanTech",
+      "/potfolio": "Portfolio — InfaanTech",
+      "/subscription": "Subscriptions — InfaanTech",
+      "/system-subscription": "System Subscriptions — InfaanTech",
+      "/billing": "Billing — InfaanTech",
+      "/billing-history": "Billing History — InfaanTech",
+      "/booking-history": "Booking History — InfaanTech",
+      "/admin/login": "Admin Login — InfaanTech",
+      "/admin-dashboard": "Admin Dashboard — InfaanTech",
+      "/admin/users": "Admin Users — InfaanTech",
+      "/admin-subscription": "Admin Subscriptions — InfaanTech",
+      "/system-control": "System Control — InfaanTech",
+      "/bookings-services": "Bookings & Services — InfaanTech",
+    };
+    document.title = titles[path] || "InfaanTech";
+  }, [path]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [theme, setTheme] = useState(localStorage.getItem("infaan_theme") || "light");
   const [postLoginPath, setPostLoginPath] = useState(localStorage.getItem("infaan_post_login_path") || "");

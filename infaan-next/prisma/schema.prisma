@@ -34,6 +34,7 @@ model User {
   packageSubscriptionOrders PackageSubscriptionOrder[]
   systemSubscriptionOrders  SystemSubscriptionOrder[]
   tenants                   Tenant[]
+  passwordResetCodes        PasswordResetCode[]
 
   @@map("accounts_customuser")
 }
@@ -337,4 +338,21 @@ model SystemSubscriptionOrder {
   tenantService TenantService?
 
   @@map("catalog_systemsubscriptionorder")
+}
+
+// ---------------------------------------------------------------------------
+// Password reset codes (6-digit, hashed at rest, 10-minute expiry)
+// ---------------------------------------------------------------------------
+model PasswordResetCode {
+  id        Int       @id @default(autoincrement())
+  userId    Int       @map("user_id")
+  codeHash  String    @map("code_hash")
+  expiresAt DateTime  @map("expires_at")
+  attempts  Int       @default(0)
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("accounts_passwordresetcode")
 }

@@ -3,6 +3,8 @@ import { ApiError } from "@/lib/errors";
 import { parse, fieldString, fieldOptString, fieldChoice, fieldBool, zodToApiError } from "@/lib/fields";
 import { hashPassword, verifyPassword } from "@/lib/password";
 import { signAccessToken, signRefreshToken } from "@/lib/jwt";
+import { sendEmail } from "@/lib/mailer";
+import { createHash, randomInt } from "node:crypto";
 import { z } from "zod";
 
 // ---------------------------------------------------------------------------
@@ -175,4 +177,84 @@ export async function loginUser(body: unknown) {
     await prisma.user.update({ where: { id: user.id }, data: { password: await hashPassword(password) } });
   }
   return buildAuthResponse(user);
+}
+
+// ---------------------------------------------------------------------------
+// Password reset: 6-digit code (hashed at rest), 10-minute expiry, max 5 tries.
+// The forgot endpoint always returns the same message so it cannot be used
+// to enumerate accounts.
+// ---------------------------------------------------------------------------
+
+function hashResetCode(code: string): string {
+  return createHash("sha256").update(code).digest("hex");
+}
+
+const FORGOT_DETAIL =
+  "If an account exists for that email, a password reset code has been sent.";
+
+export async function requestPasswordReset(body: unknown) {
+  const email = typeof (body as any)?.email === "string" ? (body as any).email.trim() : "";
+  if (!email) throw new ApiError(400, { email: ["This field is required."] });
+  const user = await findUserByEmailInsensitive(email);
+  if (user && (user.isActive ?? user.is_active)) {
+    const code = String(randomInt(0, 1000000)).padStart(6, "0");
+    await prisma.passwordResetCode.updateMany({
+      where: { userId: user.id, usedAt: null },
+      data: { usedAt: new Date() },
+    });
+    await prisma.passwordResetCode.create({
+      data: {
+        userId: user.id,
+        codeHash: hashResetCode(code),
+        expiresAt: new Date(Date.now() + 10 * 60 * 1000),
+      },
+    });
+    await sendEmail({
+      to: user.email,
+      subject: "InfaanTech password reset code",
+      text: `Your InfaanTech password reset code is ${code}. It expires in 10 minutes. If you did not request this, ignore this email.`,
+    });
+  }
+  return { detail: FORGOT_DETAIL };
+}
+
+export async function resetPassword(body: unknown) {
+  const raw: any = body || {};
+  const errors: Record<string, string[]> = {};
+  const email = typeof raw.email === "string" ? raw.email.trim() : "";
+  const code = typeof raw.code === "string" || typeof raw.code === "number" ? String(raw.code).trim() : "";
+  if (!email) errors.email = ["This field is required."];
+  if (!code) errors.code = ["This field is required."];
+  if (raw.password === undefined) errors.password = ["This field is required."];
+  else if (raw.password === null) errors.password = ["This field may not be null."];
+  else if (typeof raw.password === "string" && raw.password.trim() === "")
+    errors.password = ["This field may not be blank."];
+  else if (typeof raw.password === "string" && raw.password.length < 8)
+    errors.password = ["This field must have at least 8 characters."];
+  if (Object.keys(errors).length) throw new ApiError(400, errors);
+
+  const invalid = new ApiError(400, { non_field_errors: ["Invalid or expired reset code."] });
+  const user = await findUserByEmailInsensitive(email);
+  if (!user || !(user.isActive ?? user.is_active)) throw invalid;
+  const record = await prisma.passwordResetCode.findFirst({
+    where: { userId: user.id, usedAt: null, expiresAt: { gt: new Date() } },
+    orderBy: { createdAt: "desc" },
+  });
+  if (!record || record.attempts >= 5) throw invalid;
+  if (record.codeHash !== hashResetCode(code.padStart(6, "0"))) {
+    await prisma.passwordResetCode.update({
+      where: { id: record.id },
+      data: { attempts: { increment: 1 } },
+    });
+    throw invalid;
+  }
+  await prisma.passwordResetCode.updateMany({
+    where: { userId: user.id, usedAt: null },
+    data: { usedAt: new Date() },
+  });
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { password: await hashPassword(raw.password) },
+  });
+  return { detail: "Password has been reset. Please log in with your new password." };
 }

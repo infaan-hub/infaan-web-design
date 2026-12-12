@@ -42,6 +42,21 @@ function errorWrap(fn: RouteHandler, allow: string): RouteHandler {
         res.headers.set("Allow", allow);
         return res;
       }
+      // Known Prisma constraint errors are client errors, not 500s.
+      const code = (err as any)?.code;
+      const prismaStatus =
+        code === "P2002" || code === "P2003" ? 409 : code === "P2025" ? 404 : null;
+      if (prismaStatus) {
+        const detail =
+          code === "P2002"
+            ? "A record with this value already exists."
+            : code === "P2003"
+              ? "This record is referenced by other records and cannot be changed or deleted."
+              : "Not found.";
+        const res = NextResponse.json({ detail }, { status: prismaStatus });
+        res.headers.set("Allow", allow);
+        return res;
+      }
       console.error("[api] unhandled error:", err);
       return NextResponse.json({ detail: "Internal server error." }, { status: 500 });
     }

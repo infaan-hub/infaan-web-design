@@ -61,7 +61,12 @@ function validateGallery(
   else if (typeof value === "object") items = Object.keys(value).filter(Boolean);
   else if (typeof value === "number" || typeof value === "boolean") {
     if (!value) items = [];
-    else throw new TypeError(`'${value}' object is not iterable`);
+    else {
+      // Truthy non-list scalars used to raise a TypeError (500); surface
+      // the normal gallery validation message instead.
+      errors.add("gallery_images", GALLERY_MSG);
+      return undefined;
+    }
   } else items = [];
   if (items.length !== 5) {
     errors.add("gallery_images", GALLERY_MSG);

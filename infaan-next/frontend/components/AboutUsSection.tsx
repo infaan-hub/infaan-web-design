@@ -1,6 +1,6 @@
 import paymentGatewaysImage from "../assets/Free Payment Method & Credit Card Icon Set.jpg";
 
-const WEBSITE_URL = "https://infaanwebdesign.vercel.app";
+const WEBSITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://infaanwebdesign.vercel.app";
 const QR_CODE_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(WEBSITE_URL)}`;
 
 function WhatsAppIcon() {
@@ -108,13 +108,13 @@ function AboutUsSection() {
             </span>
           </a>
 
-          <a className="premium-contact-button contact-gmail" href="mailto:infaanhameed@gmail.com">
+          <a className="premium-contact-button contact-gmail" href="mailto:admin@infaantech.com">
             <span className="premium-contact-icon">
               <GmailIcon />
             </span>
             <span className="premium-contact-copy">
               <strong>Email</strong>
-              <small>infaanhameed@gmail.com</small>
+              <small>admin@infaantech.com</small>
             </span>
           </a>
         </div>

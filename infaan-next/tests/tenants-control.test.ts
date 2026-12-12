@@ -210,7 +210,7 @@ describe("tenant services", () => {
     expect(after.body.results[0].feature_access).toHaveLength(2);
   });
 
-  it("create: validates tenant/name; credentials default to empty (unique -> 500)", async () => {
+  it("create: validates tenant/name; credentials default to empty (unique -> 409)", async () => {
     const admin = await createAdmin();
     const { service } = await (async () => {
       const user = await createUser();
@@ -260,7 +260,7 @@ describe("tenant services", () => {
       token: await tokenFor(admin.id),
       body: { tenant: service!.tenantId, name: "Second" },
     });
-    expect(duplicate.status).toBe(500);
+    expect(duplicate.status).toBe(409);
   });
 
   it("detail/PATCH/DELETE: connected_at side effect + 404 message", async () => {
@@ -292,7 +292,7 @@ describe("tenant services", () => {
 });
 
 describe("tenant service admins", () => {
-  it("list shows provisioned admin; create always 500; PATCH/PUT/DELETE", async () => {
+  it("list shows provisioned admin; create validates tenant/service; PATCH/PUT/DELETE", async () => {
     const user = await createUser();
     const admin = await createAdmin();
     const { service } = await provision(await tokenFor(user.id));
@@ -313,13 +313,29 @@ describe("tenant service admins", () => {
       is_active: true,
     });
 
-    // Serializer omits tenant/service FKs -> IntegrityError -> 500.
-    const created = await callJson(tsaCreate, "/api/tenant-service-admins/", {
+    // tenant/service are required relations -> 400 with field errors.
+    const missing = await callJson(tsaCreate, "/api/tenant-service-admins/", {
       method: "POST",
       token: await tokenFor(admin.id),
       body: { user_identifier: "someone@example.com" },
     });
-    expect(created.status).toBe(500);
+    expect(missing.status).toBe(400);
+    expect(missing.body).toEqual({
+      tenant: ["This field is required."],
+      service: ["This field is required."],
+    });
+
+    const created = await callJson(tsaCreate, "/api/tenant-service-admins/", {
+      method: "POST",
+      token: await tokenFor(admin.id),
+      body: {
+        user_identifier: "someone@example.com",
+        tenant: service!.tenantId,
+        service: service!.id,
+      },
+    });
+    expect(created.status).toBe(201);
+    expect(created.body.user_identifier).toBe("someone@example.com");
 
     const row = list.body.results[0];
     const patched = await callJson(tsaPatch, `/api/tenant-service-admins/${row.id}/`, {

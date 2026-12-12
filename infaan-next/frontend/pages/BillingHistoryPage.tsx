@@ -1,7 +1,23 @@
 import { getPaymentGateway, normalizePaymentMethod } from "../lib/paymentGateways";
 
 function BillingHistoryPage({ app }) {
-  const { subscriptions, formatPrice, navigate } = app;
+  const { subscriptions, formatPrice, navigate, token } = app;
+
+  async function openInvoice(id) {
+    try {
+      const response = await fetch(`/api/me/invoices/${id}/`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (!response.ok) return;
+      const html = await response.text();
+      const blob = new Blob([html], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      window.open(url, "_blank", "noopener,noreferrer");
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch {
+      // Invoice page may be retried from this list.
+    }
+  }
   const completedItems = [...subscriptions]
     .filter((item) => item.status === "completed")
     .sort((left, right) => new Date(right.created_at || 0).getTime() - new Date(left.created_at || 0).getTime());
@@ -30,6 +46,9 @@ function BillingHistoryPage({ app }) {
                   {formatPrice(item.payment_amount || item.package_details?.amount || 0, item.payment_currency || item.package_details?.currency || "TZS")}
                 </p>
                 <span className={`status-pill status-${item.status}`}>{item.status}</span>
+                <button type="button" className="header-button" onClick={() => openInvoice(item.id)}>
+                  Download invoice
+                </button>
               </article>
             ))}
           </div>

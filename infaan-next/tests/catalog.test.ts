@@ -272,14 +272,35 @@ describe("services CRUD", () => {
 });
 
 describe("prices", () => {
-  it("POST is always a 500 (`package` is read-only, NOT NULL insert fails)", async () => {
+  it("POST: package required + must exist (400); valid package creates (201)", async () => {
     const admin = await createAdmin();
-    const res = await callJson(priceCreate, "/api/prices/", {
+    const token = await tokenFor(admin.id);
+
+    const missing = await callJson(priceCreate, "/api/prices/", {
       method: "POST",
-      token: await tokenFor(admin.id),
-      body: { package: 1, billing_period: "monthly", amount: "10.00" },
+      token,
+      body: { billing_period: "monthly", amount: "10.00" },
     });
-    expect(res.status).toBe(500);
+    expect(missing.status).toBe(400);
+    expect(missing.body).toEqual({ package: ["This field is required."] });
+
+    const badPk = await callJson(priceCreate, "/api/prices/", {
+      method: "POST",
+      token,
+      body: { package: 424242, billing_period: "monthly", amount: "10.00" },
+    });
+    expect(badPk.status).toBe(400);
+    expect(badPk.body).toEqual({ package: ['Invalid pk "424242" - object does not exist.'] });
+
+    const pkg = await makePackage((await makeService()).id);
+    const ok = await callJson(priceCreate, "/api/prices/", {
+      method: "POST",
+      token,
+      body: { package: pkg.id, billing_period: "monthly", amount: "10.00" },
+    });
+    expect(ok.status).toBe(201);
+    expect(ok.body.package).toBe(pkg.id);
+    expect(ok.body.amount).toBe("10.00");
   });
 
   it("GET list: ordered, decimalOut amounts, anon allowed", async () => {
@@ -344,7 +365,7 @@ describe("prices", () => {
     expect(notANumber.body).toEqual({ amount: ["A valid number is required."] });
   });
 
-  it("DELETE: unreferenced -> 204; referenced by a subscription -> 500 (protect)", async () => {
+  it("DELETE: unreferenced -> 204; referenced by a subscription -> 409 (protect)", async () => {
     const service = await makeService();
     const pkg = await makePackage(service.id);
     const price = await makePrice(pkg.id);
@@ -369,7 +390,7 @@ describe("prices", () => {
       method: "DELETE",
       token,
     });
-    expect(blocked.status).toBe(500);
+    expect(blocked.status).toBe(409);
 
     const gone = await callJson(priceDetail, `/api/prices/${referenced.id}/`);
     expect(gone.status).toBe(200); // still there

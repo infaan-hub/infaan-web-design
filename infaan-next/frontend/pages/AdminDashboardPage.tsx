@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 function AdminDashboardPage({ app }) {
   const {
     adminUserForm,
@@ -37,9 +39,25 @@ function AdminDashboardPage({ app }) {
     subscriptions,
     formatPrice,
     navigate,
+    token,
   } = app;
 
   const billingPeriods = ["weekly", "monthly", "yearly", "per_task"];
+
+  const [analytics, setAnalytics] = useState(null);
+  useEffect(() => {
+    if (!token) return undefined;
+    let cancelled = false;
+    fetch("/api/admin/analytics/", { headers: { Authorization: `Bearer ${token}` } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data) setAnalytics(data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [token]);
 
   function updatePackagePrice(index, field, value) {
     setPackageForm((previous) => ({
@@ -124,6 +142,30 @@ function AdminDashboardPage({ app }) {
           <h2>Admin Dashboard</h2>
         </div>
 
+        {analytics && (
+          <div className="form-card">
+            <h3>Overview</h3>
+            <p>
+              Users: {analytics.users.total} ({analytics.users.customers} customers, {analytics.users.admins} admins) · New (30d): {analytics.users.new_last_30d}
+            </p>
+            <p>
+              Subscriptions: {analytics.subscriptions.paid} paid / {analytics.subscriptions.total} total · Expiring within 7 days: {analytics.subscriptions.expiring_soon_count}
+            </p>
+            <p>
+              Paid revenue: {formatPrice(analytics.revenue.total, analytics.revenue.currency)} (packages {analytics.revenue.package_orders}, systems {analytics.revenue.system_orders})
+            </p>
+            <p>
+              Catalog: {analytics.catalog.services} services · {analytics.catalog.packages} packages · {analytics.catalog.prices} prices
+            </p>
+            {analytics.subscriptions.expiring_soon?.length > 0 && (
+              <p>
+                Expiring soon:{" "}
+                {analytics.subscriptions.expiring_soon.map((item) => `${item.email || item.username} (${item.end_date || "-"})`).join(", ")}
+              </p>
+            )}
+          </div>
+        )}
+
         <div className="admin-grid">
           <form
             className="form-card"
@@ -159,6 +201,10 @@ function AdminDashboardPage({ app }) {
               <option value="logo_poster">Logo & Poster Design</option>
               <option value="maintenance">Maintenance & Fix Web System</option>
               <option value="system_subscription">System Developing and Subscription Service</option>
+              <option value="it_support">IT Support &amp; Helpdesk</option>
+              <option value="managed_hosting">Managed Hosting &amp; Cloud</option>
+              <option value="cybersecurity">Cybersecurity &amp; Security Audits</option>
+              <option value="cloud_services">Cloud Setup &amp; Migration</option>
             </select>
             <input
               value={serviceForm.short_description}

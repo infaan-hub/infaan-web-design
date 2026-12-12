@@ -263,6 +263,159 @@ const services: SeedService[] = [
       },
     ],
   },
+  {
+    name: "IT Support & Helpdesk",
+    category: "it_support",
+    shortDescription: "Ongoing technical support, troubleshooting, and helpdesk for teams and businesses.",
+    details:
+      "Remote and on-site support for computers, networks, printers, email, and office systems with priority response times.",
+    packages: [
+      {
+        tier: "silver",
+        title: "Basic IT Support",
+        description: "Essential remote support for small teams.",
+        paymentNotes: "Monthly support plan",
+        features: ["Remote troubleshooting", "Email & account support", "Business-hours response"],
+        prices: [
+          ["monthly", "180.00"],
+          ["yearly", "1800.00"],
+        ],
+      },
+      {
+        tier: "gold",
+        title: "Pro IT Support",
+        description: "Priority support with on-site visits included.",
+        paymentNotes: "Monthly support plan",
+        features: ["Priority remote support", "1 on-site visit per month", "Network & device checks"],
+        prices: [
+          ["monthly", "350.00"],
+          ["yearly", "3400.00"],
+        ],
+      },
+      {
+        tier: "extra",
+        title: "One-off Tech Fix",
+        description: "Single-visit diagnosis and repair for any device or system.",
+        paymentNotes: "Payment per task",
+        features: ["Device diagnosis", "Repair or setup", "Paid per task"],
+        prices: [["per_task", "120.00"]],
+      },
+    ],
+  },
+  {
+    name: "Managed Hosting & Cloud",
+    category: "managed_hosting",
+    shortDescription: "Reliable hosting, servers, and cloud infrastructure managed for you.",
+    details:
+      "We host and maintain your websites, systems, and databases on monitored cloud servers with backups and uptime checks.",
+    packages: [
+      {
+        tier: "silver",
+        title: "Starter Cloud Hosting",
+        description: "Hosting for small websites and landing pages.",
+        paymentNotes: "Managed server, monthly billing",
+        features: ["Shared cloud hosting", "SSL certificate", "Daily backups"],
+        prices: [
+          ["monthly", "90.00"],
+          ["yearly", "900.00"],
+        ],
+      },
+      {
+        tier: "gold",
+        title: "Business Cloud Hosting",
+        description: "Dedicated resources for business websites and systems.",
+        paymentNotes: "Managed server, monthly billing",
+        features: ["Dedicated resources", "Database hosting", "Priority support", "Uptime monitoring"],
+        prices: [
+          ["monthly", "220.00"],
+          ["yearly", "2200.00"],
+        ],
+      },
+      {
+        tier: "premium",
+        title: "Enterprise Cloud",
+        description: "Scaled infrastructure for production systems.",
+        paymentNotes: "Managed server, monthly billing",
+        features: ["Autoscaling resources", "Disaster recovery", "24/7 monitoring", "Named support engineer"],
+        prices: [
+          ["monthly", "480.00"],
+          ["yearly", "4800.00"],
+        ],
+      },
+    ],
+  },
+  {
+    name: "Cybersecurity & Security Audits",
+    category: "cybersecurity",
+    shortDescription: "Security assessments that find and fix weaknesses before attackers do.",
+    details:
+      "Website and system security audits, vulnerability scanning, hardening, and ongoing monitoring for your digital assets.",
+    packages: [
+      {
+        tier: "silver",
+        title: "Security Audit",
+        description: "One-time review of a website or system.",
+        paymentNotes: "Payment per assessment",
+        features: ["Vulnerability scan", "Configuration review", "Written report"],
+        prices: [["per_task", "600.00"]],
+      },
+      {
+        tier: "gold",
+        title: "Penetration Test",
+        description: "Simulated attacks against your system by specialists.",
+        paymentNotes: "Payment per assessment",
+        features: ["Controlled attack simulation", "Priority vulnerability list", "Fix guidance"],
+        prices: [["per_task", "1500.00"]],
+      },
+      {
+        tier: "premium",
+        title: "Ongoing Security Monitoring",
+        description: "Continuous monitoring and patching.",
+        paymentNotes: "Monthly security plan",
+        features: ["Weekly vulnerability scans", "Patch management", "Incident alerts"],
+        prices: [
+          ["monthly", "300.00"],
+          ["yearly", "3000.00"],
+        ],
+      },
+    ],
+  },
+  {
+    name: "Cloud Setup & Migration",
+    category: "cloud_services",
+    shortDescription: "Move your systems, data, and email to the cloud — safely.",
+    details:
+      "Planning and execution of migrations to cloud hosting, Google Workspace / Microsoft 365 email setup, and server configuration.",
+    packages: [
+      {
+        tier: "silver",
+        title: "Cloud Email Setup",
+        description: "Professional domain email for your team.",
+        paymentNotes: "Payment per setup",
+        features: ["Domain email setup", "Up to 10 mailboxes", "Anti-spam configuration"],
+        prices: [["per_task", "250.00"]],
+      },
+      {
+        tier: "gold",
+        title: "System Migration",
+        description: "Move a website or business system to the cloud.",
+        paymentNotes: "Payment per migration",
+        features: ["Data migration", "Zero-downtime cutover", "Post-move verification"],
+        prices: [["per_task", "900.00"]],
+      },
+      {
+        tier: "premium",
+        title: "Managed Cloud",
+        description: "Fully managed cloud accounts for your business.",
+        paymentNotes: "Monthly management plan",
+        features: ["Account administration", "Cost optimization", "Backup management"],
+        prices: [
+          ["monthly", "250.00"],
+          ["yearly", "2500.00"],
+        ],
+      },
+    ],
+  },
 ];
 
 const priceIsDefault = (period: string) => period === "monthly" || period === "per_task";
@@ -321,7 +474,7 @@ async function main() {
     await prisma.user.create({
       data: {
         username: "admin",
-        email: "admin@infaan.com",
+        email: "admin@infaantech.com",
         password: await hashPassword("admin@504"),
         isSuperuser: true,
         isStaff: true,
