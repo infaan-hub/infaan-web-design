@@ -61,6 +61,7 @@ function buildSidebarGroups(app) {
     { href: "/admin/users", label: "Users", icon: "Users", hint: "accounts" },
     { href: "/admin/portfolio", label: "Portfolio", icon: "Briefcase", hint: "gallery" },
     { href: "/admin/services", label: "Services", icon: "Layers", hint: "catalog" },
+    { href: "/admin/package", label: "Package", icon: "Package", hint: "plans" },
     { href: "/admin-subscription", label: "Subscriptions", icon: "BellRing", hint: "plans" },
     { href: "/system-control", label: "System Control", icon: "Settings", hint: "tenant" },
     { href: "/bookings-services", label: "Bookings", icon: "ShoppingCart", hint: "orders" },

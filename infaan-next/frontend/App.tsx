@@ -4,6 +4,7 @@ import { getPaymentGateway, normalizePaymentMethod } from "./lib/paymentGateways
 import AdminDashboardPage from "./pages/AdminDashboardPage";
 import AdminPortfolioPage from "./pages/AdminPortfolioPage";
 import AdminServicesPage from "./pages/AdminServicesPage";
+import AdminPackagePage from "./pages/AdminPackagePage";
 import AdminLoginPage from "./pages/AdminLoginPage";
 import AdminRegisterPage from "./pages/AdminRegisterPage";
 import AdminUsersPage from "./pages/AdminUsersPage";
@@ -188,6 +189,7 @@ function App() {
       "/admin/users": "Admin Users — InfaanTech",
       "/admin/portfolio": "Admin Portfolio — InfaanTech",
       "/admin/services": "Admin Services — InfaanTech",
+      "/admin/package": "Admin Package — InfaanTech",
       "/admin-subscription": "Admin Subscriptions — InfaanTech",
       "/system-control": "System Control — InfaanTech",
       "/bookings-services": "Bookings & Services — InfaanTech",
@@ -1695,6 +1697,7 @@ function App() {
     "/admin/users": <AdminUsersPage app={app} />,
     "/admin/portfolio": <AdminPortfolioPage app={app} />,
     "/admin/services": <AdminServicesPage app={app} />,
+    "/admin/package": <AdminPackagePage app={app} />,
     "/admin-subscription": <AdminSubscriptionPage app={app} />,
     "/system-control": <AdminSystemControlPage app={app} />,
     "/bookings-services": <BookingsServicesPage app={app} />,
