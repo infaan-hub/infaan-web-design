@@ -4420,6 +4420,21 @@ body[data-theme="dark"] .dash-kpi-chip-alert {
   margin-top: 0;
 }
 
+.admin-users-page .admin-user-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.admin-users-page .admin-user-card form {
+  display: grid;
+  gap: 12px;
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(120, 135, 155, 0.2);
+}
+
 @media (max-width: 720px) {
   .admin-users-page .section-card {
     padding: 12px 12px 14px;
