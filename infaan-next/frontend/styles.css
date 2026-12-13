@@ -4557,3 +4557,491 @@ body[data-theme="dark"] .dash-kpi-chip-alert {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Admin portfolio page: compact cards, uniform spacing (same scale   */
+/* as admin users). Form hidden behind the "Post portfolio" toggle.    */
+/*                                                                     */
+/* Measured padding (top / right / bottom / left):                     */
+/*   page card    13 / 15 / 15 / 15   (mobile 10 / 10 / 12 / 10)        */
+/*   form card    12 / 14 / 14 / 14   (mobile 10 / 10 / 12 / 10)        */
+/*   item card     9 / 10 / 11 / 10   (mobile 10 / 10 / 12 / 10)        */
+/* Gaps: headline->toggle 10, toggle->form 12, card->card 10 desktop / */
+/*       8 phone; gallery 4 per row desktop, 2 per row tablet/phone    */
+/* ------------------------------------------------------------------ */
+
+.admin-portfolio-page .section-card {
+  padding: 13px 15px 15px;
+  border-radius: 18px;
+}
+
+.admin-portfolio-page .section-headline {
+  margin: 0 0 10px;
+}
+
+.admin-portfolio-page .admin-portfolio-toggle-row {
+  margin-bottom: 12px;
+}
+
+.admin-portfolio-page .admin-grid {
+  margin-bottom: 14px;
+}
+
+.admin-portfolio-page .form-card {
+  display: grid;
+  gap: 9px;
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+}
+
+.admin-portfolio-page .form-card h3 {
+  margin: 0 0 2px;
+  font-size: 1rem;
+}
+
+.admin-portfolio-page input,
+.admin-portfolio-page select,
+.admin-portfolio-page textarea {
+  padding: 8px 11px;
+  font-size: 0.88rem;
+}
+
+.admin-portfolio-page .check-row {
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.admin-portfolio-page .admin-catalog-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-portfolio-page .admin-catalog-grid .admin-portfolio-card {
+  max-width: none;
+  padding: 9px 10px 11px;
+  border-radius: 14px;
+  gap: 8px;
+}
+
+.admin-portfolio-page .admin-catalog-grid .admin-portfolio-card .portfolio-product-image-wrap {
+  border-radius: 12px;
+}
+
+.admin-portfolio-page .admin-catalog-grid .admin-portfolio-card .portfolio-product-content {
+  padding: 0 4px;
+  gap: 6px;
+}
+
+.admin-portfolio-page .admin-portfolio-card .portfolio-product-content h3 {
+  font-size: 0.95rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.admin-portfolio-page .admin-portfolio-card .portfolio-product-content p {
+  font-size: 0.78rem;
+}
+
+.admin-portfolio-page .admin-portfolio-card .portfolio-product-footer {
+  gap: 8px;
+}
+
+.admin-portfolio-page .admin-portfolio-card .portfolio-product-footer button {
+  padding-right: 10px;
+  padding-left: 10px;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 721px) and (max-width: 1080px) {
+  .admin-portfolio-page .admin-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-portfolio-page .section-card {
+    padding: 10px 10px 12px;
+    border-radius: 14px;
+  }
+
+  .admin-portfolio-page .section-headline {
+    margin-bottom: 8px;
+  }
+
+  .admin-portfolio-page .admin-portfolio-toggle-row {
+    margin-bottom: 10px;
+  }
+
+  .admin-portfolio-page .admin-grid {
+    margin-bottom: 12px;
+  }
+
+  .admin-portfolio-page .form-card {
+    padding: 10px 10px 12px;
+    border-radius: 12px;
+    gap: 8px;
+  }
+
+  .admin-portfolio-page .admin-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .admin-portfolio-page .admin-catalog-grid .admin-portfolio-card {
+    padding: 10px 10px 12px;
+    border-radius: 12px;
+    gap: 7px;
+  }
+
+  .admin-portfolio-page .admin-portfolio-card .portfolio-product-content h3 {
+    font-size: 0.88rem;
+  }
+
+  .admin-portfolio-page .admin-portfolio-card .portfolio-product-content p {
+    font-size: 0.74rem;
+  }
+
+  .admin-portfolio-page .admin-portfolio-card .portfolio-product-footer button {
+    flex: 1 1 0;
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 0.8rem;
+  }
+
+  .admin-portfolio-page input,
+  .admin-portfolio-page select,
+  .admin-portfolio-page textarea {
+    padding: 7px 9px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-portfolio-page .section-card {
+    padding: 9px 9px 11px;
+  }
+
+  .admin-portfolio-page .form-card,
+  .admin-portfolio-page .admin-catalog-grid .admin-portfolio-card {
+    padding: 9px 9px 11px;
+  }
+
+  .admin-portfolio-page .admin-portfolio-card .portfolio-product-content h3 {
+    font-size: 0.84rem;
+  }
+
+  .admin-portfolio-page .admin-portfolio-card .portfolio-product-content p {
+    font-size: 0.72rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* All admin pages (services, package, system, subscriptions,          */
+/* bookings, system control, dashboard): compact cards, uniform        */
+/* measured spacing — same scale as admin users/portfolio.             */
+/*                                                                     */
+/* Measured padding (top / right / bottom / left):                     */
+/*   page card    13 / 15 / 15 / 15   (mobile 10 / 10 / 12 / 10)        */
+/*   form card    12 / 14 / 14 / 14   (mobile 10 / 10 / 12 / 10)        */
+/*   item cards   12 / 14 / 14 / 14   (mobile 10 / 10 / 12 / 10)        */
+/*   system item   9 / 10 / 11 / 10   (mobile 10 / 10 / 12 / 10)        */
+/* Gaps: headline->button 10, button->list 12, card->card 10 desktop / */
+/*       8 phone; grids 4 per row desktop, 2 per row tablet/phone      */
+/* ------------------------------------------------------------------ */
+
+.admin-services-page .section-card,
+.admin-package-page .section-card,
+.admin-system-page .section-card,
+.admin-subscription-page .section-card,
+.admin-bookings-page .section-card,
+.admin-system-control-page .section-card,
+.admin-dashboard-page .section-card {
+  padding: 13px 15px 15px;
+  border-radius: 18px;
+}
+
+.admin-services-page .section-headline,
+.admin-package-page .section-headline,
+.admin-system-page .section-headline,
+.admin-subscription-page .section-headline,
+.admin-bookings-page .section-headline,
+.admin-system-control-page .section-headline {
+  margin: 0 0 10px;
+}
+
+.admin-services-register-row,
+.admin-package-register-row,
+.admin-system-register-row {
+  margin-bottom: 12px;
+}
+
+.admin-services-page .form-card,
+.admin-package-page .form-card,
+.admin-system-page .form-card {
+  display: grid;
+  gap: 9px;
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+}
+
+.admin-services-page .form-card h3,
+.admin-package-page .form-card h3,
+.admin-system-page .form-card h3 {
+  margin: 0 0 2px;
+  font-size: 1rem;
+}
+
+.admin-services-page input,
+.admin-services-page select,
+.admin-services-page textarea,
+.admin-package-page input,
+.admin-package-page select,
+.admin-package-page textarea,
+.admin-system-page input,
+.admin-system-page select,
+.admin-system-page textarea,
+.admin-subscription-page input,
+.admin-subscription-page select,
+.admin-system-control-page input,
+.admin-system-control-page select,
+.admin-system-control-page textarea {
+  padding: 8px 11px;
+  font-size: 0.88rem;
+}
+
+.admin-services-page .check-row,
+.admin-package-page .check-row,
+.admin-system-page .check-row,
+.admin-system-control-page .check-row {
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+/* Catalog grids: 4 per row on desktop */
+.admin-services-page .package-grid,
+.admin-package-page .package-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-system-page .admin-catalog-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-subscription-page .subscription-stack,
+.admin-bookings-page .subscription-stack,
+.admin-system-control-page .subscription-stack {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Item cards */
+.admin-services-page .package-card,
+.admin-package-page .package-card {
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+}
+
+.admin-system-page .admin-catalog-grid .system-admin-card {
+  max-width: none;
+  padding: 9px 10px 11px;
+  border-radius: 14px;
+}
+
+.admin-subscription-page .subscription-card,
+.admin-system-control-page .subscription-card,
+.admin-bookings-page .subscription-card,
+.admin-dashboard-page .subscription-card {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+}
+
+.admin-bookings-page .booking-admin-card p,
+.admin-dashboard-page .subscription-card p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+}
+
+.admin-subscription-page .credential-card,
+.admin-system-control-page .credential-card {
+  padding: 10px 12px 12px;
+  border-radius: 12px;
+}
+
+.admin-subscription-page .credential-card strong,
+.admin-system-control-page .credential-card strong {
+  overflow-wrap: anywhere;
+}
+
+.admin-system-control-page .system-control-card form {
+  display: grid;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(120, 135, 155, 0.2);
+}
+
+.admin-services-page .hero-actions,
+.admin-package-page .hero-actions,
+.admin-system-page .hero-actions,
+.admin-subscription-page .hero-actions,
+.admin-system-control-page .hero-actions,
+.admin-bookings-page .hero-actions {
+  gap: 8px;
+  margin-top: 0;
+}
+
+@media (min-width: 721px) and (max-width: 1080px) {
+  .admin-services-page .package-grid,
+  .admin-package-page .package-grid,
+  .admin-system-page .admin-catalog-grid,
+  .admin-subscription-page .subscription-stack,
+  .admin-bookings-page .subscription-stack,
+  .admin-system-control-page .subscription-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-services-page .section-card,
+  .admin-package-page .section-card,
+  .admin-system-page .section-card,
+  .admin-subscription-page .section-card,
+  .admin-bookings-page .section-card,
+  .admin-system-control-page .section-card,
+  .admin-dashboard-page .section-card {
+    padding: 10px 10px 12px;
+    border-radius: 14px;
+  }
+
+  .admin-services-page .section-headline,
+  .admin-package-page .section-headline,
+  .admin-system-page .section-headline,
+  .admin-subscription-page .section-headline,
+  .admin-bookings-page .section-headline,
+  .admin-system-control-page .section-headline {
+    margin-bottom: 8px;
+  }
+
+  .admin-services-register-row,
+  .admin-package-register-row,
+  .admin-system-register-row {
+    margin-bottom: 10px;
+  }
+
+  .admin-services-page .form-card,
+  .admin-package-page .form-card,
+  .admin-system-page .form-card,
+  .admin-services-page .package-card,
+  .admin-package-page .package-card,
+  .admin-subscription-page .subscription-card,
+  .admin-system-control-page .subscription-card,
+  .admin-bookings-page .subscription-card,
+  .admin-dashboard-page .subscription-card {
+    padding: 10px 10px 12px;
+    border-radius: 12px;
+  }
+
+  .admin-system-page .admin-catalog-grid .system-admin-card {
+    padding: 10px 10px 12px;
+    border-radius: 12px;
+  }
+
+  /* All admin list grids: 2 per row on phones */
+  .admin-services-page .package-grid,
+  .admin-package-page .package-grid,
+  .admin-system-page .admin-catalog-grid,
+  .admin-subscription-page .subscription-stack,
+  .admin-bookings-page .subscription-stack,
+  .admin-system-control-page .subscription-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .admin-subscription-page .subscription-card,
+  .admin-system-control-page .subscription-card,
+  .admin-bookings-page .subscription-card,
+  .admin-dashboard-page .subscription-card {
+    gap: 8px;
+  }
+
+  .admin-subscription-page .subscription-detail-head,
+  .admin-system-control-page .subscription-detail-head,
+  .admin-bookings-page .booking-admin-topline {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .admin-subscription-page .status-pill,
+  .admin-system-control-page .status-pill,
+  .admin-bookings-page .status-pill,
+  .admin-dashboard-page .status-pill {
+    padding: 3px 8px;
+    font-size: 0.68rem;
+  }
+
+  .admin-services-page .hero-actions > button,
+  .admin-package-page .hero-actions > button,
+  .admin-system-page .hero-actions > button,
+  .admin-subscription-page .hero-actions > button,
+  .admin-system-control-page .hero-actions > button,
+  .admin-bookings-page .hero-actions > button {
+    flex: 1 1 0;
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 0.82rem;
+  }
+
+  .admin-subscription-page .subscription-detail-grid,
+  .admin-system-control-page .subscription-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .admin-system-control-page .system-control-card form {
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  .admin-services-page input,
+  .admin-services-page select,
+  .admin-services-page textarea,
+  .admin-package-page input,
+  .admin-package-page select,
+  .admin-package-page textarea,
+  .admin-system-page input,
+  .admin-system-page select,
+  .admin-system-page textarea,
+  .admin-subscription-page input,
+  .admin-subscription-page select,
+  .admin-system-control-page input,
+  .admin-system-control-page select,
+  .admin-system-control-page textarea {
+    padding: 7px 9px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-services-page .section-card,
+  .admin-package-page .section-card,
+  .admin-system-page .section-card,
+  .admin-subscription-page .section-card,
+  .admin-bookings-page .section-card,
+  .admin-system-control-page .section-card,
+  .admin-dashboard-page .section-card {
+    padding: 9px 9px 11px;
+  }
+
+  .admin-services-page .package-card,
+  .admin-package-page .package-card,
+  .admin-subscription-page .subscription-card,
+  .admin-system-control-page .subscription-card,
+  .admin-bookings-page .subscription-card,
+  .admin-dashboard-page .subscription-card,
+  .admin-system-page .admin-catalog-grid .system-admin-card {
+    padding: 9px 9px 11px;
+  }
+}

@@ -6,6 +6,10 @@ import AdminPortfolioPage from "./pages/AdminPortfolioPage";
 import AdminServicesPage from "./pages/AdminServicesPage";
 import AdminPackagePage from "./pages/AdminPackagePage";
 import AdminSystemPage from "./pages/AdminSystemPage";
+import AdminPortfolioRegisterPage from "./pages/AdminPortfolioRegisterPage";
+import AdminServiceRegisterPage from "./pages/AdminServiceRegisterPage";
+import AdminPackageRegisterPage from "./pages/AdminPackageRegisterPage";
+import AdminSystemRegisterPage from "./pages/AdminSystemRegisterPage";
 import AdminLoginPage from "./pages/AdminLoginPage";
 import AdminRegisterPage from "./pages/AdminRegisterPage";
 import AdminUsersPage from "./pages/AdminUsersPage";
@@ -34,6 +38,12 @@ const API_BASE = "/api";
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "";
 const CUSTOMER_PROTECTED_PATHS = ["/dashboard", "/profile", "/subscription", "/package", "/package-time", "/system-subscription-time", "/billing", "/booking", "/billing-history"];
 const ADMIN_PROTECTED_PATHS = ["/admin-dashboard", "/admin/users", "/admin-subscription", "/system-control", "/bookings-services", "/booked-service", "/booking-history"];
+// Every /admin/* page except the public login/register screens is admin-only.
+const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/register"];
+function isAdminProtectedPath(path: string): boolean {
+  if (ADMIN_PROTECTED_PATHS.includes(path)) return true;
+  return path.startsWith("/admin/") && !PUBLIC_ADMIN_PATHS.includes(path);
+}
 
 const emptySubscription = {
   business_name: "",
@@ -194,6 +204,10 @@ function App() {
       "/admin/services": "Admin Services — InfaanTech",
       "/admin/package": "Admin Package — InfaanTech",
       "/admin/system": "Admin System — InfaanTech",
+      "/admin/portfolio/register": "Register Portfolio — InfaanTech",
+      "/admin/services/register": "Register Service — InfaanTech",
+      "/admin/package/register": "Register Package — InfaanTech",
+      "/admin/system/register": "Register System — InfaanTech",
       "/admin-subscription": "Admin Subscriptions — InfaanTech",
       "/system-control": "System Control — InfaanTech",
       "/bookings-services": "Bookings & Services — InfaanTech",
@@ -575,7 +589,7 @@ function App() {
   }, [path, currentUser]);
 
   useEffect(() => {
-    if (ADMIN_PROTECTED_PATHS.includes(path)) {
+    if (isAdminProtectedPath(path)) {
       if (!currentUser) {
         setPostLoginPath(path);
         setFeedback("Please login to access admin functions.");
@@ -1704,6 +1718,10 @@ function App() {
     "/admin/services": <AdminServicesPage app={app} />,
     "/admin/package": <AdminPackagePage app={app} />,
     "/admin/system": <AdminSystemPage app={app} />,
+    "/admin/portfolio/register": <AdminPortfolioRegisterPage app={app} />,
+    "/admin/services/register": <AdminServiceRegisterPage app={app} />,
+    "/admin/package/register": <AdminPackageRegisterPage app={app} />,
+    "/admin/system/register": <AdminSystemRegisterPage app={app} />,
     "/admin-subscription": <AdminSubscriptionPage app={app} />,
     "/system-control": <AdminSystemControlPage app={app} />,
     "/bookings-services": <BookingsServicesPage app={app} />,

@@ -1,79 +1,24 @@
 function AdminServicesPage({ app }) {
   const {
     services,
-    serviceForm,
     setServiceForm,
-    saveService,
-    editingServiceId,
     setEditingServiceId,
     deleteService,
-    updateField,
-    loading,
+    navigate,
   } = app;
 
   return (
-    <main className="main-content">
+    <main className="main-content admin-services-page">
       <section className="section-card">
         <div className="section-headline">
           <p className="micro-label">admin services</p>
           <h2>Services</h2>
         </div>
 
-        <div className="admin-grid">
-          <form
-            className="form-card"
-            onSubmit={(event) => {
-              event.preventDefault();
-              saveService();
-            }}
-          >
-            <h3>{editingServiceId ? "Edit service" : "Post service"}</h3>
-            <input value={serviceForm.name} onChange={(event) => updateField(setServiceForm, "name", event.target.value)} placeholder="Service name" />
-            <select value={serviceForm.category} onChange={(event) => updateField(setServiceForm, "category", event.target.value)}>
-              <option value="website">Website Developing and Design</option>
-              <option value="digital_ads">Digital Ads</option>
-              <option value="logo_poster">Logo & Poster Design</option>
-              <option value="maintenance">Maintenance & Fix Web System</option>
-              <option value="system_subscription">System Developing and Subscription Service</option>
-              <option value="it_support">IT Support &amp; Helpdesk</option>
-              <option value="managed_hosting">Managed Hosting &amp; Cloud</option>
-              <option value="cybersecurity">Cybersecurity &amp; Security Audits</option>
-              <option value="cloud_services">Cloud Setup &amp; Migration</option>
-            </select>
-            <input
-              value={serviceForm.short_description}
-              onChange={(event) => updateField(setServiceForm, "short_description", event.target.value)}
-              placeholder="Short description"
-            />
-            <textarea
-              value={serviceForm.details}
-              onChange={(event) => updateField(setServiceForm, "details", event.target.value)}
-              placeholder="Full service details"
-            />
-            <label className="check-row">
-              <input
-                type="checkbox"
-                checked={serviceForm.is_active}
-                onChange={(event) => updateField(setServiceForm, "is_active", event.target.checked)}
-              />
-              Active service
-            </label>
-            <button type="submit" className="solid-button" disabled={loading}>
-              {editingServiceId ? "Update service" : "Create service"}
-            </button>
-            {editingServiceId && (
-              <button
-                type="button"
-                className="outline-button"
-                onClick={() => {
-                  setServiceForm(app.emptyService);
-                  setEditingServiceId(null);
-                }}
-              >
-                Cancel edit
-              </button>
-            )}
-          </form>
+        <div className="admin-services-register-row">
+          <button type="button" className="solid-button" onClick={() => navigate("/admin/services/register")}>
+            Register service
+          </button>
         </div>
 
         <div className="section-headline admin-booking-head">
@@ -109,6 +54,7 @@ function AdminServicesPage({ app }) {
                         is_active: service.is_active,
                       });
                       setEditingServiceId(service.id);
+                      navigate("/admin/services/register");
                     }}
                   >
                     Edit
@@ -123,7 +69,7 @@ function AdminServicesPage({ app }) {
         ) : (
           <div className="section-card admin-empty-state">
             <h3>No service posted yet</h3>
-            <p>Create a service above and it will appear here for admin management.</p>
+            <p>Tap Register service above and it will appear here for admin management.</p>
           </div>
         )}
       </section>

@@ -5,7 +5,7 @@ function BookingsServicesPage({ app }) {
     .sort((left, right) => new Date(right.created_at || 0).getTime() - new Date(left.created_at || 0).getTime());
 
   return (
-    <main className="main-content">
+    <main className="main-content admin-bookings-page">
       <section className="section-card">
         <div className="section-headline">
           <p className="micro-label">bookings services</p>

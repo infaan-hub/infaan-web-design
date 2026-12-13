@@ -199,7 +199,7 @@ function AdminDashboardPage({ app }) {
   const expiring = analytics?.subscriptions?.expiring_soon || [];
 
   return (
-    <main className="main-content">
+    <main className="main-content admin-dashboard-page">
       <section className="section-card">
         <div className="section-headline">
           <p className="micro-label">admin dashboard</p>
