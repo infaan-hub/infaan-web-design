@@ -122,6 +122,26 @@ function AreaChart({ data, labels, color, format }) {
   );
 }
 
+function Sparkline({ data, color }: { data: number[]; color: string }) {
+  const w = 160;
+  const h = 38;
+  const max = Math.max(0, ...data);
+  const n = Math.max(1, data.length);
+  const pts = data
+    .map((v, i) => {
+      const x = (i / Math.max(1, n - 1)) * w;
+      const y = max > 0 ? h - 4 - (v / max) * (h - 10) : h - 4;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
+  return (
+    <svg className="dash-spark" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" x2={w} y1={h - 2} y2={h - 2} stroke="currentColor" strokeOpacity="0.25" strokeWidth="1" />
+      {data.length > 1 && <polyline points={pts} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
+    </svg>
+  );
+}
+
 function Panel({ title, total, sub, children }: { title: string; total?: any; sub?: string; children: any }) {
   return (
     <div className="dash-panel">
@@ -197,33 +217,77 @@ function AdminDashboardPage({ app }) {
         {analytics && (
           <>
             <div className="dash-kpis">
-              <div className="dash-kpi">
-                <p className="dash-kpi-label">Total users</p>
+              <div className="dash-kpi dash-kpi-users">
+                <div className="dash-kpi-top">
+                  <p className="dash-kpi-label">Total users</p>
+                  <span className="dash-kpi-chip">+{analytics.users.new_last_30d} / 30d</span>
+                </div>
                 <p className="dash-kpi-value">{analytics.users.total}</p>
                 <p className="dash-kpi-sub">
-                  {analytics.users.customers} customers · {analytics.users.admins} admins · +{analytics.users.new_last_30d} in 30d
+                  {analytics.users.customers} customers · {analytics.users.admins} admins
                 </p>
+                <Sparkline data={usersData} color="#0db3a3" />
               </div>
-              <div className="dash-kpi">
-                <p className="dash-kpi-label">Paid revenue</p>
+              <div className="dash-kpi dash-kpi-revenue">
+                <div className="dash-kpi-top">
+                  <p className="dash-kpi-label">Paid revenue</p>
+                  <span className="dash-kpi-chip">{money(analytics.totals30?.revenue)} / 30d</span>
+                </div>
                 <p className="dash-kpi-value">{money(analytics.revenue.total)}</p>
                 <p className="dash-kpi-sub">
                   Packages {money(analytics.revenue.package_orders)} · Systems {money(analytics.revenue.system_orders)}
                 </p>
+                <Sparkline data={revenueData} color="#d9a400" />
               </div>
-              <div className={`dash-kpi${analytics.subscriptions.expiring_soon_count > 0 ? " dash-kpi-alert" : ""}`}>
-                <p className="dash-kpi-label">Paid subscriptions</p>
+              <div className={`dash-kpi dash-kpi-subs${analytics.subscriptions.expiring_soon_count > 0 ? " dash-kpi-alert" : ""}`}>
+                <div className="dash-kpi-top">
+                  <p className="dash-kpi-label">Paid subscriptions</p>
+                  <span className={`dash-kpi-chip${analytics.subscriptions.expiring_soon_count > 0 ? " dash-kpi-chip-alert" : ""}`}>
+                    {analytics.subscriptions.expiring_soon_count} expiring ≤7d
+                  </span>
+                </div>
                 <p className="dash-kpi-value">{analytics.subscriptions.paid}</p>
                 <p className="dash-kpi-sub">
-                  {analytics.subscriptions.total} total · {analytics.subscriptions.expiring_soon_count} expiring within 7 days
+                  {analytics.subscriptions.total} total · {analytics.subscriptions.total - analytics.subscriptions.paid} unpaid
+                </p>
+                <div className="dash-subbar" aria-hidden="true">
+                  <span
+                    className="dash-subbar-fill"
+                    style={{ width: `${analytics.subscriptions.total > 0 ? (analytics.subscriptions.paid / analytics.subscriptions.total) * 100 : 0}%` }}
+                  />
+                </div>
+                <p className="dash-kpi-foot">
+                  {analytics.subscriptions.total > 0
+                    ? `${Math.round((analytics.subscriptions.paid / analytics.subscriptions.total) * 100)}% paid`
+                    : "No subscriptions yet"}
                 </p>
               </div>
-              <div className="dash-kpi">
-                <p className="dash-kpi-label">Catalog</p>
+              <div className="dash-kpi dash-kpi-catalog">
+                <div className="dash-kpi-top">
+                  <p className="dash-kpi-label">Catalog</p>
+                  <span className="dash-kpi-chip">{analytics.catalog.packages} pkgs</span>
+                </div>
                 <p className="dash-kpi-value">{analytics.catalog.services} services</p>
-                <p className="dash-kpi-sub">
-                  {analytics.catalog.packages} packages · {analytics.catalog.prices} prices
-                </p>
+                <div className="dash-kpi-rows">
+                  <span>Packages <strong>{analytics.catalog.packages}</strong></span>
+                  <span>Prices <strong>{analytics.catalog.prices}</strong></span>
+                </div>
+                <div className="dash-subbar dash-subbar-segs" aria-hidden="true">
+                  {[
+                    { n: analytics.catalog.services, c: "#0db3a3" },
+                    { n: analytics.catalog.packages, c: "#d9a400" },
+                    { n: analytics.catalog.prices, c: "#7a5fd0" },
+                  ].map((seg, i) => (
+                    <span
+                      key={i}
+                      style={{
+                        width: `${(seg.n / Math.max(1, analytics.catalog.services + analytics.catalog.packages + analytics.catalog.prices)) * 100}%`,
+                        background: seg.c,
+                      }}
+                    />
+                  ))}
+                </div>
+                <p className="dash-kpi-foot">Services · Packages · Prices share</p>
               </div>
             </div>
 
