@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 // Empty periods render honest empty states — no placeholder/demo data.
 
 const CHART_W = 640;
-const CHART_H = 210;
-const PAD = { l: 46, r: 12, t: 14, b: 26 };
+const CHART_H = 160;
+const PAD = { l: 46, r: 12, t: 10, b: 22 };
 const PLOT_W = CHART_W - PAD.l - PAD.r;
 const PLOT_H = CHART_H - PAD.t - PAD.b;
 
@@ -124,7 +124,7 @@ function AreaChart({ data, labels, color, format }) {
 
 function Sparkline({ data, color }: { data: number[]; color: string }) {
   const w = 160;
-  const h = 38;
+  const h = 28;
   const max = Math.max(0, ...data);
   const n = Math.max(1, data.length);
   const pts = data
