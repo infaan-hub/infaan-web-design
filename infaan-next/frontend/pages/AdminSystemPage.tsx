@@ -1,0 +1,272 @@
+function AdminSystemPage({ app }) {
+  const {
+    services,
+    subscriptionSystems,
+    subscriptionSystemsError,
+    systemForm,
+    setSystemForm,
+    editingSystemId,
+    setEditingSystemId,
+    saveSubscriptionSystem,
+    deleteSubscriptionSystem,
+    updateField,
+    formatPrice,
+    loading,
+  } = app;
+
+  const systemServices = services.filter((service) => service.category === "system_subscription");
+
+  function updateSystemGalleryImage(index, value) {
+    setSystemForm((previous) => ({
+      ...previous,
+      gallery_images: previous.gallery_images.map((image, imageIndex) => (imageIndex === index ? value : image)),
+    }));
+  }
+
+  function handleSystemImageChange(field, index = null) {
+    return (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (field === "cover_image") {
+          setSystemForm((previous) => ({
+            ...previous,
+            cover_image: String(reader.result || ""),
+          }));
+          return;
+        }
+
+        updateSystemGalleryImage(index, String(reader.result || ""));
+      };
+      reader.readAsDataURL(file);
+    };
+  }
+
+  function getSystemPricePreview(system) {
+    const nestedPreview = (system.packages || []).flatMap((pkg) =>
+      (pkg.prices || []).map((price) => ({
+        key: `${pkg.id}-${price.id}`,
+        label: `${pkg.title} ${price.billing_period} ${formatPrice(price.amount, price.currency)}`,
+      }))
+    );
+
+    if (nestedPreview.length) {
+      return nestedPreview.slice(0, 6);
+    }
+
+    return (system.price_preview || [])
+      .map((price, index) => ({
+        key: `${price.package_id || "package"}-${price.billing_period}-${index}`,
+        label: `${price.package_title} ${price.billing_period} ${formatPrice(price.amount, price.currency)}`,
+      }))
+      .slice(0, 6);
+  }
+
+  return (
+    <main className="main-content">
+      <section className="section-card">
+        <div className="section-headline">
+          <p className="micro-label">admin system</p>
+          <h2>System</h2>
+        </div>
+
+        <div className="admin-grid">
+
+
+
+          <form
+            className="form-card"
+            onSubmit={(event) => {
+              event.preventDefault();
+              saveSubscriptionSystem();
+            }}
+          >
+            <h3>{editingSystemId ? "Edit system subscription" : "Post system subscription"}</h3>
+            <select value={systemForm.service} onChange={(event) => updateField(setSystemForm, "service", event.target.value)}>
+              <option value="">Select system service</option>
+              {systemServices.map((service) => (
+                <option key={service.id} value={service.id}>
+                  {service.name}
+                </option>
+              ))}
+            </select>
+            <input value={systemForm.name} onChange={(event) => updateField(setSystemForm, "name", event.target.value)} placeholder="System name" />
+            <input value={systemForm.summary} onChange={(event) => updateField(setSystemForm, "summary", event.target.value)} placeholder="Front card summary" />
+            <textarea value={systemForm.details} onChange={(event) => updateField(setSystemForm, "details", event.target.value)} placeholder="System details" />
+            <input value={systemForm.system_url} onChange={(event) => updateField(setSystemForm, "system_url", event.target.value)} placeholder="System URL" />
+            <input value={systemForm.admin_url} onChange={(event) => updateField(setSystemForm, "admin_url", event.target.value)} placeholder="Admin URL" />
+            <div className="payment-field-grid">
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={systemForm.display_price}
+                onChange={(event) => updateField(setSystemForm, "display_price", event.target.value)}
+                placeholder="System price"
+              />
+              <input value="TZS" readOnly aria-label="Display price currency" />
+            </div>
+            <label className="portfolio-upload-field">
+              <span>Front image</span>
+              <input type="file" accept="image/*" onChange={handleSystemImageChange("cover_image")} />
+            </label>
+            {systemForm.cover_image ? (
+              <div className="portfolio-admin-preview">
+                <img src={systemForm.cover_image} alt="System cover preview" />
+              </div>
+            ) : null}
+            {(systemForm.gallery_images || []).map((image, index) => (
+              <div key={`gallery-${index + 1}`} className="form-layout">
+                <label className="portfolio-upload-field">
+                  <span>{`System view image ${index + 1}`}</span>
+                  <input type="file" accept="image/*" onChange={handleSystemImageChange("gallery_images", index)} />
+                </label>
+                {image ? (
+                  <div className="portfolio-admin-preview">
+                    <img src={image} alt={`System view ${index + 1}`} />
+                  </div>
+                ) : null}
+              </div>
+            ))}
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={systemForm.is_active}
+                onChange={(event) => updateField(setSystemForm, "is_active", event.target.checked)}
+              />
+              Active system subscription
+            </label>
+            <button type="submit" className="solid-button" disabled={loading}>
+              {editingSystemId ? "Update system" : "Create system"}
+            </button>
+            {editingSystemId && (
+              <div className="hero-actions">
+                <button
+                  type="button"
+                  className="outline-button"
+                  onClick={() => {
+                    setSystemForm(app.emptySystem);
+                    setEditingSystemId(null);
+                  }}
+                >
+                  Cancel edit
+                </button>
+                <button
+                  type="button"
+                  className="header-button"
+                  onClick={() => deleteSubscriptionSystem(editingSystemId)}
+                  disabled={loading}
+                >
+                  Delete system
+                </button>
+              </div>
+            )}
+          </form>
+        </div>
+
+        <div className="section-headline admin-booking-head">
+          <div>
+            <p className="micro-label">system subscription</p>
+            <h2>System subscription catalog</h2>
+          </div>
+        </div>
+
+        {subscriptionSystems.length ? (
+          <div className="admin-catalog-grid">
+            {subscriptionSystems.map((system) => {
+              const pricePreview = getSystemPricePreview(system);
+              const displayPrice =
+                system.display_price !== null && system.display_price !== undefined && system.display_price !== ""
+                  ? formatPrice(system.display_price, system.display_price_currency || "TZS")
+                  : "No display price";
+
+              return (
+                <article key={system.id} className="portfolio-product-card admin-portfolio-card system-admin-card">
+                  <div className="portfolio-product-image-wrap">
+                    <img src={system.cover_image} alt={system.name} className="portfolio-product-image" />
+                  </div>
+                  <div className="portfolio-product-content">
+                    <div className="system-admin-topline">
+                      <span className={`status-pill ${system.is_active ? "status-active" : "status-cancelled"}`}>
+                        {system.is_active ? "active" : "inactive"}
+                      </span>
+                      <strong className="system-admin-display-price">{displayPrice}</strong>
+                    </div>
+                    <h3>{system.name}</h3>
+                    <p className="system-admin-summary">{system.summary}</p>
+                    <div className="system-admin-detail-list">
+                      <p className="system-admin-meta">
+                        <span>Service</span>
+                        <strong>{system.service_name || "-"}</strong>
+                      </p>
+                      <p className="system-admin-meta">
+                        <span>System URL</span>
+                        <strong>{system.system_url || "No system URL"}</strong>
+                      </p>
+                      <p className="system-admin-meta">
+                        <span>Admin URL</span>
+                        <strong>{system.admin_url || "No admin URL"}</strong>
+                      </p>
+                    </div>
+                    {pricePreview.length ? (
+                      <div className="price-list system-admin-price-list">
+                        {pricePreview.map((price) => (
+                          <span key={price.key} className="price-chip">
+                            {price.label}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <p>No package price yet</p>
+                    )}
+                  </div>
+                  <div className="portfolio-product-footer system-admin-actions">
+                    <button
+                      type="button"
+                      className="outline-button system-admin-button"
+                      onClick={() => {
+                        setSystemForm({
+                          service: String(system.service),
+                          name: system.name,
+                          summary: system.summary,
+                          details: system.details,
+                          system_url: system.system_url || "",
+                          admin_url: system.admin_url || "",
+                          display_price: system.display_price ?? "",
+                          display_price_currency: system.display_price_currency || "TZS",
+                          cover_image: system.cover_image,
+                          gallery_images: [...(system.gallery_images || []), "", "", "", "", ""].slice(0, 5),
+                          is_active: system.is_active,
+                        });
+                        setEditingSystemId(system.id);
+                      }}
+                    >
+                      Update
+                    </button>
+                    <button
+                      type="button"
+                      className="header-button system-admin-button"
+                      onClick={() => deleteSubscriptionSystem(system.id)}
+                      aria-label="Delete system subscription"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="section-card admin-empty-state">
+            <h3>No system subscription posted yet</h3>
+            <p>{subscriptionSystemsError || "Create a system subscription above and it will appear here for admin management."}</p>
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
+
+export default AdminSystemPage;
