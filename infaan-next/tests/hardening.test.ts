@@ -166,6 +166,13 @@ describe("invoices + analytics + cron", () => {
     expect(ok.body.users.admins).toBe(1);
     expect(ok.body.catalog).toHaveProperty("services");
     expect(ok.body.revenue).toHaveProperty("total");
+    expect(ok.body.series30).toHaveLength(30);
+    expect(ok.body.series30[0]).toMatchObject({ date: expect.any(String), users: expect.any(Number), orders: expect.any(Number) });
+    expect(ok.body.totals30).toHaveProperty("orders");
+    expect(Array.isArray(ok.body.revenue_by_category)).toBe(true);
+    expect(ok.body.subscription_breakdown).toHaveProperty("status");
+    expect(Array.isArray(ok.body.recent_users)).toBe(true);
+    expect(Array.isArray(ok.body.recent_orders)).toBe(true);
   });
 
   it("expiry cron: secret bearer runs, anonymous rejected", async () => {
