@@ -4363,7 +4363,7 @@ body[data-theme="dark"] .dash-kpi-chip-alert {
   margin: 0 0 12px;
 }
 
-.admin-users-page .admin-grid {
+.admin-users-page .admin-users-register-row {
   margin-bottom: 14px;
 }
 
@@ -4445,7 +4445,7 @@ body[data-theme="dark"] .dash-kpi-chip-alert {
     margin-bottom: 10px;
   }
 
-  .admin-users-page .admin-grid {
+  .admin-users-page .admin-users-register-row {
     margin-bottom: 12px;
   }
 

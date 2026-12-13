@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 function AdminUsersPage({ app }) {
-  const { users, saveUser, deleteUser, loading, adminUserForm, setAdminUserForm, updateField, submitAdminUser } = app;
+  const { users, saveUser, deleteUser, loading, navigate } = app;
   const [draftUsers, setDraftUsers] = useState({});
   const [expandedId, setExpandedId] = useState(null);
 
@@ -65,25 +65,10 @@ function AdminUsersPage({ app }) {
           <h2>Manage Users</h2>
         </div>
 
-        <div className="admin-grid">
-          <form
-            className="form-card"
-            onSubmit={(event) => {
-              event.preventDefault();
-              submitAdminUser();
-            }}
-          >
-            <h3>Add customer account</h3>
-            <input value={adminUserForm.username} onChange={(event) => updateField(setAdminUserForm, "username", event.target.value)} placeholder="Username" />
-            <input value={adminUserForm.first_name} onChange={(event) => updateField(setAdminUserForm, "first_name", event.target.value)} placeholder="First name" />
-            <input value={adminUserForm.last_name} onChange={(event) => updateField(setAdminUserForm, "last_name", event.target.value)} placeholder="Last name" />
-            <input type="email" value={adminUserForm.email} onChange={(event) => updateField(setAdminUserForm, "email", event.target.value)} placeholder="Email" />
-            <input value={adminUserForm.phone_number} onChange={(event) => updateField(setAdminUserForm, "phone_number", event.target.value)} placeholder="Phone number" />
-            <input type="password" value={adminUserForm.password} onChange={(event) => updateField(setAdminUserForm, "password", event.target.value)} placeholder="Password" />
-            <button type="submit" className="solid-button" disabled={loading}>
-              Create customer
-            </button>
-          </form>
+        <div className="admin-users-register-row">
+          <button type="button" className="solid-button" onClick={() => navigate("/admin/user/register")}>
+            Register user
+          </button>
         </div>
 
         <div className="subscription-stack">

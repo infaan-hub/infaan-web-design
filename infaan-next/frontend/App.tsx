@@ -9,6 +9,7 @@ import AdminSystemPage from "./pages/AdminSystemPage";
 import AdminLoginPage from "./pages/AdminLoginPage";
 import AdminRegisterPage from "./pages/AdminRegisterPage";
 import AdminUsersPage from "./pages/AdminUsersPage";
+import AdminUserRegisterPage from "./pages/AdminUserRegisterPage";
 import AdminSubscriptionPage from "./pages/AdminSubscriptionPage";
 import AdminSystemControlPage from "./pages/AdminSystemControlPage";
 import BillingPage from "./pages/BillingPage";
@@ -188,6 +189,7 @@ function App() {
       "/admin/login": "Admin Login — InfaanTech",
       "/admin-dashboard": "Admin Dashboard — InfaanTech",
       "/admin/users": "Admin Users — InfaanTech",
+      "/admin/user/register": "Register User — InfaanTech",
       "/admin/portfolio": "Admin Portfolio — InfaanTech",
       "/admin/services": "Admin Services — InfaanTech",
       "/admin/package": "Admin Package — InfaanTech",
@@ -1697,6 +1699,7 @@ function App() {
     "/admin/register": <AdminRegisterPage app={app} />,
     "/admin-dashboard": <AdminDashboardPage app={app} />,
     "/admin/users": <AdminUsersPage app={app} />,
+    "/admin/user/register": <AdminUserRegisterPage app={app} />,
     "/admin/portfolio": <AdminPortfolioPage app={app} />,
     "/admin/services": <AdminServicesPage app={app} />,
     "/admin/package": <AdminPackagePage app={app} />,
