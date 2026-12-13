@@ -4342,3 +4342,120 @@ body[data-theme="dark"] .dash-kpi-chip-alert {
     font-size: 1.25rem;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Admin users page: compact cards, uniform spacing                    */
+/*                                                                     */
+/* Measured padding (top / right / bottom / left):                     */
+/*   page card      16 / 18 / 18 / 18   (mobile 12 / 12 / 14 / 12)      */
+/*   add-form card  14 / 16 / 16 / 16   (mobile 12 / 12 / 14 / 12)      */
+/*   user card      14 / 16 / 16 / 16   (mobile 12 / 12 / 14 / 12)      */
+/* Gaps: headline->form 12, form->list 14, card->card 12, fields 10,    */
+/*       card internal sections 12 (mobile: 12 / 12 / 10 / 8)           */
+/* ------------------------------------------------------------------ */
+
+.admin-users-page .section-card {
+  padding: 16px 18px 18px;
+  border-radius: 20px;
+}
+
+.admin-users-page .section-headline {
+  margin: 0 0 12px;
+}
+
+.admin-users-page .admin-grid {
+  margin-bottom: 14px;
+}
+
+.admin-users-page .form-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  border-radius: 16px;
+}
+
+.admin-users-page .form-card h3 {
+  margin: 0 0 2px;
+  font-size: 1rem;
+}
+
+.admin-users-page .subscription-stack {
+  gap: 12px;
+}
+
+.admin-users-page .admin-user-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  border-radius: 16px;
+}
+
+.admin-users-page .subscription-detail-head {
+  margin: 0;
+}
+
+.admin-users-page .admin-user-card p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+}
+
+.admin-users-page .subscription-detail-grid {
+  gap: 10px;
+}
+
+.admin-users-page input,
+.admin-users-page select,
+.admin-users-page textarea {
+  padding: 9px 12px;
+  font-size: 0.9rem;
+}
+
+.admin-users-page .check-row {
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.admin-users-page .hero-actions {
+  gap: 8px;
+  margin-top: 0;
+}
+
+@media (max-width: 720px) {
+  .admin-users-page .section-card {
+    padding: 12px 12px 14px;
+    border-radius: 16px;
+  }
+
+  .admin-users-page .section-headline {
+    margin-bottom: 10px;
+  }
+
+  .admin-users-page .admin-grid {
+    margin-bottom: 12px;
+  }
+
+  .admin-users-page .form-card,
+  .admin-users-page .admin-user-card {
+    padding: 12px 12px 14px;
+    border-radius: 14px;
+  }
+
+  .admin-users-page .subscription-stack {
+    gap: 10px;
+  }
+
+  .admin-users-page .admin-user-card {
+    gap: 10px;
+  }
+
+  .admin-users-page .subscription-detail-grid {
+    gap: 8px;
+  }
+
+  .admin-users-page input,
+  .admin-users-page select,
+  .admin-users-page textarea {
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+}

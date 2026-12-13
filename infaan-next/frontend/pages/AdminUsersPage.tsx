@@ -32,7 +32,7 @@ function AdminUsersPage({ app }) {
   }
 
   return (
-    <main className="main-content">
+    <main className="main-content admin-users-page">
       <section className="section-card">
         <div className="section-headline">
           <p className="micro-label">admin users</p>
